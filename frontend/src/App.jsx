@@ -2,6 +2,7 @@ import React from 'react';
 import { Routes, Route, Link } from 'react-router-dom';
 import RetrievePage from './pages/RetrievePage.jsx';
 import CreatePage from './pages/CreatePage.jsx';
+import ExamplePage from './pages/ExamplePage.jsx';
 {/*import UpdatePage from './pages/UpdatePage.jsx'; ready for later*/}
 import './App.css';
 
@@ -17,6 +18,8 @@ export default function App() {
 
         <nav >
           <Link to="/create">Add</Link>
+          <Link to="/example">Go to Example Page</Link>
+
         </nav>
 
       </header>
@@ -27,6 +30,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<RetrievePage />} />
           <Route path="/create" element={<CreatePage />} />
+          <Route path="/example" element={<ExamplePage />} />
           {/*<Route path="/edit" element={<UpdatePage />} />*/}
         </Routes>
       </main>
