@@ -1,0 +1,77 @@
+/*
+#3F403F - gunmetal
+#475841 - Granite (green)
+#9FB8AD - Ash Grey
+#CED0CE - Dust Grey
+#E6E8E6 - Alabaster Grey
+
+*/
+
+.app-container {
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif, 'Segoe UI', Roboto, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #E6E8E6;
+  color: #3F403F;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #3F403F;
+  color: #ffffff;
+  flex-wrap: wrap;
+}
+
+footer {
+  padding: 10px 20px;
+  background-color: #3F403F;
+  color: #ffffff;
+  padding: 1rem;
+}
+
+header h1 {
+  margin: 0 0 0.25rem 0;
+}
+
+header p {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+
+nav a {
+  padding: 0.5rem 2rem;
+  background-color: #889982;
+  border: 1px solid #4e6446;
+  text-decoration: none;
+  color: #ffffff;
+  border-radius: 2px;
+}
+
+nav a:hover {
+  background-color: #4e6446;
+  transform: translateY(-1px);
+}
+
+main {
+  flex: 1;
+  padding: 1rem;
+}
+
+footer p {
+  margin: 0;
+  text-align: center;
+}

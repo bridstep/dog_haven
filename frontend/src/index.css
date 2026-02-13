@@ -1,0 +1,61 @@
+/*
+#3F403F - gunmetal
+#475841 - Granite (green)
+#9FB8AD - Ash Grey
+#CED0CE - Dust Grey
+#E6E8E6 - Alabaster Grey
+
+*/
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background-color: #E6E8E6;
+  color: gunmetal;
+}
+
+input, select, button {
+  padding: 0.4rem 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 4px;
+  border: 1px solid #475841;
+  font-size: 1rem;
+}
+
+.table-container {
+  max-height: 350px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+}
+
+.table-container table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+
+.table-container th{
+  padding: 8px 12px;
+  text-align: left;
+}
+
+
+.table-container td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #5a4f46;
+  text-align: left;
+}
+
+.table-container thead {
+  position: sticky;
+  top: 0;
+  background-color: #9FB8AD;
+  z-index: 1;
+}
+
+
+@media (max-width: 600px) {
+  nav { flex-direction: column; }
+  tr th, tr td { font-size: 0.9rem; padding: 0.4rem; }
+}
