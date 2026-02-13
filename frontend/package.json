@@ -7,6 +7,8 @@
     "dev": "vite",
     "start": "vite",
     "build": "vite build",
+    "production": "npx forever start app.js",
+    "stop_production": "npx forever stop app.js",
     "preview": "vite preview --port 5173"
   },
   "dependencies": {
@@ -15,6 +17,7 @@
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "express-async-handler": "^1.2.0",
+    "forever": "^4.0.3",
     "path-to-regexp": "^0.1.7",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
