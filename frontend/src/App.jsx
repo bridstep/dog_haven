@@ -1,6 +1,5 @@
 import React from 'react';
 import { Routes, Route, Link } from "react-router-dom";
-import RetrievePage from "./pages/RetrievePage";
 import CreatePage from "./pages/CreatePage";
 import ExamplePage from "./pages/ExamplePage";
 import AdoptersPage from "./pages/AdoptersPage";
@@ -16,7 +15,6 @@ export default function App() {
   return (
     <div className="app-container">
       <header>
-        <p>Dog Lover Paradise</p>
 
         <h1>Dog Haven</h1>
 
@@ -36,7 +34,7 @@ export default function App() {
 
       <main>
         <Routes>
-          <Route path="/" element={<RetrievePage />} />
+          <Route path="/" element={<DogsPage />} />
           <Route path="/create" element={<CreatePage />} />
           <Route path="/example" element={<ExamplePage />} />
           <Route path="/adopters" element={<AdoptersPage />} />

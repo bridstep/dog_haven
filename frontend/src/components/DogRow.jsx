@@ -25,12 +25,8 @@ export default function DogRow({ dog, onDelete }) {
       })}</td>
 
       <td>{dog.adoptionStatus}</td>
-      <td>{dog.fosterParentName}</td>
-      <td>
-        {Array.isArray(dog.breeds)
-          ? dog.breeds.join(', ')
-          : dog.breedName}
-      </td>
+      <td>{dog.fosterParentID}</td>
+      <td>{dog.breeds}</td>
       <td>
         <button onClick={handleEdit}><FaEdit /></button>
         <button onClick={handleDelete}><FaTrash /></button>

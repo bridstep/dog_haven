@@ -1,10 +1,50 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import DogTable from '../components/DogTable.jsx';
+import { API_URL } from '../config';
 
-export default function NewPage() {
+export default function RetrievePage() {
+  const [dogs, setDogs] = useState([]);
+
+  useEffect(() => {
+    fetchDogs();
+  }, []);
+
+  async function fetchDogs() {
+    try {
+      const res = await fetch(`${API_URL}/dogs`);
+      if (!res.ok) {
+        console.error('Failed to fetch dogs', res.status);
+        setDogs([]);
+        return;
+      }
+      const data = await res.json();
+      console.log("DOG DATA:", data); 
+      setDogs(data);
+    } catch (err) {
+      console.error(err);
+      setDogs([]);
+    }
+  }
+
+  async function deleteDogById(id) {
+    try {
+      const res = await fetch(`${API_URL}/dogs/${id}`, { method: 'DELETE' });
+      if (res.status === 204) {
+        setDogs(prev => prev.filter(dog => dog.dogID !== id));
+      } else {
+        const body = await res.json().catch(() => ({}));
+        alert('Delete failed: ' + JSON.stringify(body));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Delete failed');
+    }
+  }
+
   return (
-    <div className="page-container">
-      <h1>Welcome to the Page</h1>
-      <p>This is some placeholder text as an example4.</p>
+    <div>
+      <h2>Available Dogs</h2>
+      <DogTable dogs={dogs} onDelete={deleteDogById} />
     </div>
   );
 }

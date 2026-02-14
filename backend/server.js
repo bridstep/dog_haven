@@ -30,12 +30,38 @@ db.connect(err => {
 // ===== API ROUTES (without /api prefix) =====
 
 // GET all dogs
-app.get('/dogs', (req, res) => {
-    db.query('SELECT * FROM Dogs', (err, results) => {
+app.get('/dogs', async (req, res) => {
+  try {
+    const [rows] = await db.promise().query(`
+      SELECT d.dogID, d.name, d.birthDate, d.adoptionStatus, d.fosterParentID,
+             GROUP_CONCAT(b.breedName SEPARATOR ', ') AS breeds
+      FROM Dogs d
+      LEFT JOIN Dog_Breeds db ON d.dogID = db.dogID
+      LEFT JOIN Breeds b ON db.breedID = b.breedID
+      GROUP BY d.dogID
+    `);
+    res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
+
+app.get('/adopters', async (req, res) => {
+  db.query('SELECT * FROM Adopters', (err, results) => {
         if (err) return res.status(500).json(err);
         res.json(results);
     });
 });
+
+app.get('/adoptions', async (req, res) => {
+  db.query('SELECT * FROM Adoptions', (err, results) => {
+        if (err) return res.status(500).json(err);
+        res.json(results);
+    });
+});
+
 
 // POST new dog
 app.post('/dogs', (req, res) => {

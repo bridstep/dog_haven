@@ -1,10 +1,50 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import AdoptersTable from '../components/AdopterTable.jsx';
+import { API_URL } from '../config';
 
-export default function NewPage() {
+export default function AdoptersPage() {
+  const [adopters, setAdopters] = useState([]);
+
+  useEffect(() => {
+    fetchAdopters();
+  }, []);
+
+  async function fetchAdopters() {
+    try {
+      const res = await fetch(`${API_URL}/adopters`);
+      if (!res.ok) {
+        console.error('Failed to fetch adopters', res.status);
+        setAdopters([]);
+        return;
+      }
+      const data = await res.json();
+      console.log("ADOPTER DATA:", data); 
+      setAdopters(data);
+    } catch (err) {
+      console.error(err);
+      setAdopters([]);
+    }
+  }
+
+  async function deleteAdopterById(id) {
+    try {
+      const res = await fetch(`${API_URL}/adopters/${id}`, { method: 'DELETE' });
+      if (res.status === 204) {
+        setAdopters(prev => prev.filter(adopter => adopter.adopterID !== id));
+      } else {
+        const body = await res.json().catch(() => ({}));
+        alert('Delete failed: ' + JSON.stringify(body));
+      }
+    } catch (err) {
+      console.error(err);
+      alert('Delete failed');
+    }
+  }
+
   return (
-    <div className="page-container">
-      <h1>Welcome to the Page</h1>
-      <p>This is some placeholder text as an example1.</p>
+    <div>
+      <h2>Current Adopters</h2>
+      <AdoptersTable adopters={adopters} onDelete={deleteAdopterById} />
     </div>
   );
 }
