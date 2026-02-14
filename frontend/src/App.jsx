@@ -1,7 +1,6 @@
 import React from 'react';
 import { Routes, Route, Link } from "react-router-dom";
 import CreatePage from "./pages/CreatePage";
-import ExamplePage from "./pages/ExamplePage";
 import AdoptersPage from "./pages/AdoptersPage";
 import AdoptionsPage from "./pages/AdoptionsPage";
 import BreedsPage from "./pages/BreedsPage";
@@ -19,8 +18,7 @@ export default function App() {
         <h1>Dog Haven</h1>
 
         <nav >
-          <Link to="/create">Add</Link>
-          <Link to="/example">Example</Link>
+          <Link to="/create">Add Dog</Link>
           <Link to="/adopters">Adopters</Link>
           <Link to="/adoptions">Adoptions</Link>
           <Link to="/breeds">Breed</Link>
@@ -36,7 +34,6 @@ export default function App() {
         <Routes>
           <Route path="/" element={<DogsPage />} />
           <Route path="/create" element={<CreatePage />} />
-          <Route path="/example" element={<ExamplePage />} />
           <Route path="/adopters" element={<AdoptersPage />} />
           <Route path="/adoptions" element={<AdoptionsPage />} />
           <Route path="/breeds" element={<BreedsPage />} />

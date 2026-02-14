@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../config';
 
 export default function CreatePage() {
   const [form, setForm] = useState({
     name: '',
     fosterParentID: '',
-    breeds: '', // comma-separated string for now
+    breeds: '',
     adoptionStatus: 'Available',
     birthDate: ''
   });
@@ -32,8 +33,7 @@ export default function CreatePage() {
     };
 
     try {
-      // Instead of '/dogs' (default port 5173), point to backend port 3001
-      const res = await fetch('http://localhost:3001/dogs', {
+      const res = await fetch(`${API_URL}/dogs`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
