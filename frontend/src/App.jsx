@@ -1,11 +1,17 @@
 import React from 'react';
 import { Routes, Route, Link } from "react-router-dom";
-import CreatePage from "./pages/CreatePage";
 import AdoptersPage from "./pages/AdoptersPage";
 import AdoptionsPage from "./pages/AdoptionsPage";
 import BreedsPage from "./pages/BreedsPage";
 import DogsPage from "./pages/DogsPage";
 import FosterParentsPage from "./pages/FosterParentsPage";
+
+import CreateDogPage from './pages/AddPages/CreateDogPage';
+import CreateAdopterPage from './pages/AddPages/CreateAdopterPage';
+import CreateAdoptionPage from './pages/AddPages/CreateAdoptionPage';
+import CreateBreedPage from './pages/AddPages/CreateBreedPage';
+import CreateFosterParentPage from './pages/AddPages/CreateFosterParentPage';
+
 import './App.css';
 
 export default function App() {
@@ -18,7 +24,6 @@ export default function App() {
         <h1>Dog Haven</h1>
 
         <nav >
-          <Link to="/create">Add Dog</Link>
           <Link to="/adopters">Adopters</Link>
           <Link to="/adoptions">Adoptions</Link>
           <Link to="/breeds">Breed</Link>
@@ -33,12 +38,20 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<DogsPage />} />
-          <Route path="/create" element={<CreatePage />} />
-          <Route path="/adopters" element={<AdoptersPage />} />
-          <Route path="/adoptions" element={<AdoptionsPage />} />
-          <Route path="/breeds" element={<BreedsPage />} />
           <Route path="/dogs" element={<DogsPage />} />
+          <Route path="/dogs/create" element={<CreateDogPage />} />
+
+          <Route path="/adopters" element={<AdoptersPage />} />
+          <Route path="/adopters/create" element={<CreateAdopterPage />} />
+
+          <Route path="/adoptions" element={<AdoptionsPage />} />
+          <Route path="/adoptions/create" element={<CreateAdoptionPage />} />
+
+          <Route path="/breeds" element={<BreedsPage />} />
+          <Route path="/breeds/create" element={<CreateBreedPage />} />
+
           <Route path="/fosterParents" element={<FosterParentsPage />} />
+          <Route path="/fosterParents/create" element={<CreateFosterParentPage />} />
         </Routes>
       </main>
 

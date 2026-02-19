@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import AdoptionTable from '../components/AdoptionTable.jsx';
+import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
 export default function AdoptionsPage() {
   const [adoptions, setAdoptions] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchAdoptions();
@@ -45,6 +47,15 @@ export default function AdoptionsPage() {
     <div>
       <h2>Adoptions</h2>
       <AdoptionTable adoptions={adoptions} onDelete={deleteAdoptionById} />
+      <div>
+        <button
+          onClick={() => navigate('/adoptions/create')}
+          title="Add Adoption"
+          className="Addbutton"
+        >
+          +
+        </button>
+      </div>
     </div>
   );
 }

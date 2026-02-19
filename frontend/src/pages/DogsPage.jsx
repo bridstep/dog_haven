@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import DogTable from '../components/DogTable.jsx';
+import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
 export default function RetrievePage() {
   const [dogs, setDogs] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchDogs();
@@ -18,7 +20,7 @@ export default function RetrievePage() {
         return;
       }
       const data = await res.json();
-      console.log("DOG DATA:", data); 
+      console.log("DOG DATA:", data);
       setDogs(data);
     } catch (err) {
       console.error(err);
@@ -45,6 +47,16 @@ export default function RetrievePage() {
     <div>
       <h2>Available Dogs</h2>
       <DogTable dogs={dogs} onDelete={deleteDogById} />
+      <div>
+        <button
+          onClick={() => navigate('/dogs/create')}
+          title="Add Dog"
+          className="Addbutton"
+        >
+          +
+        </button>
+      </div>
     </div>
+
   );
 }

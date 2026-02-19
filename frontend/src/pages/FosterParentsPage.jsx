@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import FosterTable from '../components/FosterTable.jsx';
 import { API_URL } from '../config';
+import { useNavigate } from 'react-router-dom';
 
 export default function FosterParentsPage() {
   const [fosterParents, setFosterParents] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchFosterParents();
@@ -45,6 +47,15 @@ export default function FosterParentsPage() {
     <div>
       <h2>Foster Parents</h2>
       <FosterTable fosterParents={fosterParents} onDelete={deleteFosterParentById} />
+      <div>
+        <button
+          onClick={() => navigate('/fosterParents/create')}
+          title="Add Foster Parent"
+          className="Addbutton"
+        >
+          +
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import BreedTable from '../components/BreedTable.jsx';
+import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../config';
 
 export default function BreedsPage() {
   const [breeds, setBreeds] = useState([]);
+    const navigate = useNavigate();
 
   useEffect(() => {
-  fetchBreeds();
+    fetchBreeds();
   }, []);
 
   async function fetchBreeds() {
@@ -18,7 +20,7 @@ export default function BreedsPage() {
         return;
       }
       const data = await res.json();
-      console.log("BREED DATA:", data); 
+      console.log("BREED DATA:", data);
       setBreeds(data);
     } catch (err) {
       console.error(err);
@@ -45,6 +47,15 @@ export default function BreedsPage() {
     <div>
       <h2>Breeds</h2>
       <BreedTable breeds={breeds} onDelete={deleteBreedById} />
+      <div>
+        <button
+          onClick={() => navigate('/breeds/create')}
+          title="Add Breed"
+          className="Addbutton"
+        >
+          +
+        </button>
+      </div>
     </div>
   );
 }

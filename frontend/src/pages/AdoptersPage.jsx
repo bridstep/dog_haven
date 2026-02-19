@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import AdoptersTable from '../components/AdopterTable.jsx';
 import { API_URL } from '../config';
+import { useNavigate } from 'react-router-dom';
 
 export default function AdoptersPage() {
   const [adopters, setAdopters] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     fetchAdopters();
@@ -18,7 +20,7 @@ export default function AdoptersPage() {
         return;
       }
       const data = await res.json();
-      console.log("ADOPTER DATA:", data); 
+      console.log("ADOPTER DATA:", data);
       setAdopters(data);
     } catch (err) {
       console.error(err);
@@ -45,6 +47,15 @@ export default function AdoptersPage() {
     <div>
       <h2>Current Adopters</h2>
       <AdoptersTable adopters={adopters} onDelete={deleteAdopterById} />
+      <div>
+        <button
+          onClick={() => navigate('/adopters/create')}
+          title="Add Adopter"
+          className="Addbutton"
+        >
+          +
+        </button>
+      </div>
     </div>
   );
 }
