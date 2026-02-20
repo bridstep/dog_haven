@@ -15,11 +15,9 @@ export default function CreateAdoptionPage() {
 
   const navigate = useNavigate();
   const location = useLocation();
-
-  // Correct edit reference
   const editingAdoption = location.state?.adoption;
 
-  // Fetch dropdown data
+  //dropdown data
   useEffect(() => {
     fetch(`${API_URL}/dogs`)
       .then(r => r.json())
@@ -30,7 +28,7 @@ export default function CreateAdoptionPage() {
       .then(setAdopters);
   }, []);
 
-  // Populate form if editing
+  //editing
   useEffect(() => {
     if (editingAdoption) {
       setForm({
@@ -67,7 +65,7 @@ export default function CreateAdoptionPage() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             ...form,
-            returnDate: form.returnDate || null // ensure empty becomes NULL
+            returnDate: form.returnDate || null
           })
         }
       );
