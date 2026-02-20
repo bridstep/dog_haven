@@ -42,11 +42,11 @@ exports.createAdopter = async (req, res) => {
 // UPDATE an existing adopter
 exports.updateAdopter = async (req, res) => {
     const adopterId = req.params.id;
-    const { firstName, lastName, email, phone } = req.body;
+    const { name, email, phone } = req.body;
     try {
         const [result] = await db.promise().query(
-            'UPDATE Adopters SET firstName=?, lastName=?, email=?, phone=? WHERE adopterID=?',
-            [firstName, lastName, email, phone, adopterId]
+            'UPDATE Adopters SET name=?, email=?, phone=? WHERE adopterID=?',
+            [name, email, phone, adopterId]
         );
         if (!result.affectedRows) return res.status(404).json({ error: 'Adopter not found' });
         res.json({ message: 'Adopter updated' });
