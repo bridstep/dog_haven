@@ -60,7 +60,7 @@ export default function CreateAdoptionPage() {
           <label>Adopter<br />
             <select name="adopterID" value={form.adopterID} onChange={onChange} required>
               <option value="">Select Adopter</option>
-              {adopters.map(a => <option key={a.adopterID} value={a.adopterID}>{a.firstName} {a.lastName}</option>)}
+              {adopters.map(a => <option key={a.adopterID} value={a.adopterID}>{a.name}</option>)}
             </select>
           </label>
         </p>

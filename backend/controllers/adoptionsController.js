@@ -27,7 +27,7 @@ exports.getAdoptionById = async (req, res) => {
 
 // CREATE a new adoption
 exports.createAdoption = async (req, res) => {
-    const { dogID, adopterID, adoptionDate } = req.body; // adjust fields per your table
+    const { dogID, adopterID, adoptionDate } = req.body;
     try {
         const [result] = await db.promise().query(
             'INSERT INTO Adoptions (dogID, adopterID, adoptionDate) VALUES (?, ?, ?)',

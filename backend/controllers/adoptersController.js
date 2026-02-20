@@ -27,11 +27,11 @@ exports.getAdopterById = async (req, res) => {
 
 // CREATE a new adopter
 exports.createAdopter = async (req, res) => {
-    const { firstName, lastName, email, phone } = req.body; // adjust fields as per your table
+    const { name, email, phone } = req.body;
     try {
         const [result] = await db.promise().query(
-            'INSERT INTO Adopters (firstName, lastName, email, phone) VALUES (?, ?, ?, ?)',
-            [firstName, lastName, email, phone]
+            'INSERT INTO Adopters (name, email, phone) VALUES (?, ?, ?)',
+            [name, email, phone]
         );
         res.status(201).json({ adopterID: result.insertId });
     } catch (err) {
