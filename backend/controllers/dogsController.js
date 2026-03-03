@@ -33,14 +33,16 @@ exports.createDog = async (req, res) => {
     const { name, fosterParentID, adoptionStatus, birthDate, breeds } = req.body;
 
     try {
-        //Insert dog
-        const [dogResult] = await db.promise().query(
-            'INSERT INTO Dogs (name, fosterParentID, adoptionStatus, birthDate) VALUES (?, ?, ?, ?)',
+        // Call the stored procedure
+        const [rows] = await db.promise().query(
+            'CALL dh_CreateDog(?, ?, ?, ?)',
             [name, fosterParentID || null, adoptionStatus, birthDate]
         );
-        const dogID = dogResult.insertId;
 
-        //insert breed
+        // rows[0] contains the SELECT LAST_INSERT_ID()
+        const dogID = rows[0][0].newDogID;
+
+        // Insert dog breeds
         for (const breedID of breeds) {
             await db.promise().query(
                 'INSERT INTO Dog_Breeds (dogID, breedID) VALUES (?, ?)',
