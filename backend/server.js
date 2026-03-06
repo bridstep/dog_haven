@@ -22,11 +22,11 @@ if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '../frontend/dist')));
 }
 
-app.use('/dogs', dogsRoutes);
-app.use('/breeds', breedsRoutes);
-app.use('/adopters', adoptersRoutes);
-app.use('/adoptions', adoptionsRoutes);
-app.use('/foster_parents', fosterParentsRoutes);
+app.use('/api/dogs', dogsRoutes);
+app.use('/api/breeds', breedsRoutes);
+app.use('/api/adopters', adoptersRoutes);
+app.use('/api/adoptions', adoptionsRoutes);
+app.use('/api/foster_parents', fosterParentsRoutes);
 
 app.post('/api/reset', async (req, res) => {
     try {
