@@ -35,7 +35,7 @@ export default function App() {
               await fetch('http://classwork.engr.oregonstate.edu:7349/api/reset', { method: 'POST' }); /* local: 'http://localhost:5269/api/reset'*/
               window.location.reload();
             }
-          }}>Reset DB</button>
+          }}>Reset</button>
         </nav>
 
       </header>
