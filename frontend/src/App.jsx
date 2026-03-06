@@ -29,6 +29,13 @@ export default function App() {
           <Link to="/breeds">Breed</Link>
           <Link to="/dogs">Dogs</Link>
           <Link to="/fosterParents">Foster Parents</Link>
+
+          <button onClick={async () => {
+            if (window.confirm('Reset the database? This cannot be undone.')) {
+              await fetch('http://localhost:5269/api/reset', { method: 'POST' });
+              window.location.reload();
+            }
+          }}>Reset DB</button>
         </nav>
 
       </header>

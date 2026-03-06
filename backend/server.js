@@ -3,6 +3,8 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
+const db = require('./db');
 
 const dogsRoutes = require('./routes/dogs');
 const breedsRoutes = require('./routes/breeds');
@@ -21,6 +23,16 @@ app.use('/breeds', breedsRoutes);
 app.use('/adopters', adoptersRoutes);
 app.use('/adoptions', adoptionsRoutes);
 app.use('/foster_parents', fosterParentsRoutes);
+
+app.post('/api/reset', async (req, res) => {
+    try {
+        await db.promise().query('CALL ResetDogHavenDatabase()');
+        res.json({ message: 'Database reset successfully' });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Reset failed' });
+    }
+});
 
 if (process.env.NODE_ENV === 'production') {
     app.use(express.static(path.join(__dirname, '../frontend/dist')));
