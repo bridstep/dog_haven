@@ -18,6 +18,10 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(path.join(__dirname, '../frontend/dist')));
+}
+
 app.use('/dogs', dogsRoutes);
 app.use('/breeds', breedsRoutes);
 app.use('/adopters', adoptersRoutes);
@@ -35,7 +39,6 @@ app.post('/api/reset', async (req, res) => {
 });
 
 if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.join(__dirname, '../frontend/dist')));
     app.use((req, res) => {
         res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
     });
