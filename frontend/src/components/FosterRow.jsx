@@ -6,7 +6,7 @@ export default function FosterRow({ fosterParent, onDelete }) {
   const navigate = useNavigate();
 
   function handleEdit() {
-    navigate('/edit', { state: { fosterParent } });
+    navigate('/fosterParents/create', { state: { fosterParent } });
   }
 
   async function handleDelete() {

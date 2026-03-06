@@ -42,11 +42,11 @@ exports.createAdoption = async (req, res) => {
 // UPDATE an adoption
 exports.updateAdoption = async (req, res) => {
     const adoptionId = req.params.id;
-    const { dogID, adopterID, adoptionDate } = req.body;
+    const { dogID, adopterID, adoptionDate, returnDate } = req.body;
     try {
         const [result] = await db.promise().query(
-            'UPDATE Adoptions SET dogID=?, adopterID=?, adoptionDate=? WHERE adoptionID=?',
-            [dogID, adopterID, adoptionDate, adoptionId]
+            'UPDATE Adoptions SET dogID=?, adopterID=?, adoptionDate=?, returnDate=? WHERE adoptionID=?',
+            [dogID, adopterID, adoptionDate, returnDate, adoptionId]
         );
         if (!result.affectedRows) return res.status(404).json({ error: 'Adoption not found' });
         res.json({ message: 'Adoption updated' });

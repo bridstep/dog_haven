@@ -6,7 +6,7 @@ export default function AdopterRow({ adopter, onDelete }) {
   const navigate = useNavigate();
 
   function handleEdit() {
-    navigate('/edit', { state: { adopter } });
+    navigate('/adopters/create', { state: { adopter } });
   }
 
   async function handleDelete() {
