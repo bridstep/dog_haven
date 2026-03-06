@@ -6,7 +6,7 @@ export default function BreedRow({ breed, onDelete }) {
   const navigate = useNavigate();
 
   function handleEdit() {
-    navigate('/edit', { state: { breed } });
+    navigate('/breeds/create', { state: { breed } });
   }
 
   async function handleDelete() {

@@ -25,8 +25,8 @@ exports.create = async (req, res) => {
 exports.update = async (req, res) => {
     try {
         const [result] = await db.promise().query(
-            'UPDATE Breeds SET breedName=? WHERE breedID=?',
-            [req.body.breedName, req.params.id]
+            'UPDATE Breeds SET breedName = ?, description = ? WHERE breedID = ?',
+            [req.body.breedName, req.body.description, req.params.id]
         );
         if (!result.affectedRows) return res.status(404).json({ error: 'Not found' });
         res.json({ message: 'Updated' });

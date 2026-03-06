@@ -6,7 +6,7 @@ export default function DogRow({ dog, onDelete }) {
   const navigate = useNavigate();
 
   function handleEdit() {
-    navigate('/edit', { state: { dog } });
+    navigate('/dogs/create', { state: { dog } });
   }
 
   async function handleDelete() {

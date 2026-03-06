@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { API_URL } from '../../config';
 
 export default function CreateBreedPage() {
@@ -9,6 +9,17 @@ export default function CreateBreedPage() {
   });
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const editingBreed = location.state?.breed;
+
+  useEffect(() => {
+    if (editingBreed) {
+      setForm({
+        breedName: editingBreed.breedName || '',
+        description: editingBreed.description || ''
+      });
+    }
+  }, [editingBreed]);
 
   function onChange(e) {
     const { name, value } = e.target;
@@ -17,29 +28,35 @@ export default function CreateBreedPage() {
 
   async function onSubmit(e) {
     e.preventDefault();
-    try {
-      const res = await fetch(`${API_URL}/breeds`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
-      });
 
-      if (res.status === 201) {
-        alert('Breed added successfully.');
+    try {
+      const res = await fetch(
+        editingBreed
+          ? `${API_URL}/breeds/${editingBreed.breedID}`
+          : `${API_URL}/breeds`,
+        {
+          method: editingBreed ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form)
+        }
+      );
+
+      if (editingBreed ? res.status === 200 : res.status === 201) {
+        alert(editingBreed ? 'Breed updated successfully.' : 'Breed added successfully.');
         navigate('/breeds');
       } else {
         const body = await res.json().catch(() => ({}));
-        alert('Add failed: ' + JSON.stringify(body));
+        alert('Operation failed: ' + JSON.stringify(body));
       }
     } catch (err) {
       console.error(err);
-      alert('Add failed.');
+      alert('Operation failed.');
     }
   }
 
   return (
     <div>
-      <h2>Add Breed</h2>
+      <h2>{editingBreed ? 'Edit Breed' : 'Add Breed'}</h2>
       <form onSubmit={onSubmit}>
         <p>
           <label>Breed Name<br />
@@ -51,7 +68,9 @@ export default function CreateBreedPage() {
             <input name="description" value={form.description} onChange={onChange} required />
           </label>
         </p>
-        <button type="submit">Add Breed</button>
+        <button type="submit">
+          {editingBreed ? 'Update Breed' : 'Add Breed'}
+        </button>
       </form>
     </div>
   );
