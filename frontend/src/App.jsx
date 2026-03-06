@@ -1,5 +1,7 @@
 import React from 'react';
 import { Routes, Route, Link } from "react-router-dom";
+import { API_URL } from './config';
+
 import AdoptersPage from "./pages/AdoptersPage";
 import AdoptionsPage from "./pages/AdoptionsPage";
 import BreedsPage from "./pages/BreedsPage";
@@ -30,12 +32,13 @@ export default function App() {
           <Link to="/dogs">Dogs</Link>
           <Link to="/fosterParents">Foster Parents</Link>
 
-          <button onClick={async () => {
+
+          <button className="resetButton" onClick={async () => {
             if (window.confirm('Reset the database? This cannot be undone.')) {
-              await fetch('http://classwork.engr.oregonstate.edu:7349/api/reset', { method: 'POST' }); /* local: 'http://localhost:5269/api/reset'*/
+              await fetch(`${API_URL}/reset`, { method: 'POST' });
               window.location.reload();
             }
-          }}>Reset</button>
+          }}> Reset </button>
         </nav>
 
       </header>
