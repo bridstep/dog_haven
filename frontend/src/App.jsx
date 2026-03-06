@@ -32,7 +32,7 @@ export default function App() {
 
           <button onClick={async () => {
             if (window.confirm('Reset the database? This cannot be undone.')) {
-              await fetch('http://localhost:5269/api/reset', { method: 'POST' });
+              await fetch('http://classwork.engr.oregonstate.edu:5269/api/reset', { method: 'POST' }); /* local: 'http://localhost:5269/api/reset'*/
               window.location.reload();
             }
           }}>Reset DB</button>
