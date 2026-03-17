@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { API_URL } from '../../config';
 
 export default function CreateFosterParentPage() {
@@ -10,6 +10,18 @@ export default function CreateFosterParentPage() {
   });
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const editingFosterParent = location.state?.fosterParent;
+
+  useEffect(() => {
+    if (editingFosterParent) {
+      setForm({
+        name: editingFosterParent.name || '',
+        email: editingFosterParent.email || '',
+        phone: editingFosterParent.phone || ''
+      });
+    }
+  }, [editingFosterParent]);
 
   function onChange(e) {
     const { name, value } = e.target;
@@ -19,27 +31,32 @@ export default function CreateFosterParentPage() {
   async function onSubmit(e) {
     e.preventDefault();
     try {
-      const res = await fetch(`${API_URL}/foster_parents`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form)
-      });
-      if (res.status === 201) {
-        alert('Foster Parent added successfully.');
+      const res = await fetch(
+        editingFosterParent
+          ? `${API_URL}/foster_parents/${editingFosterParent.fosterParentID}`
+          : `${API_URL}/foster_parents`,
+        {
+          method: editingFosterParent ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(form)
+        }
+      );
+      if (editingFosterParent ? res.status === 200 : res.status === 201) {
+        alert(editingFosterParent ? 'Foster Parent updated successfully.' : 'Foster Parent added successfully.');
         navigate('/foster_parents');
       } else {
         const body = await res.json().catch(() => ({}));
-        alert('Add failed: ' + JSON.stringify(body));
+        alert('Operation failed: ' + JSON.stringify(body));
       }
     } catch (err) {
       console.error(err);
-      alert('Add failed.');
+      alert('Operation failed.');
     }
   }
 
   return (
     <div>
-      <h2>Add Foster Parent</h2>
+      <h2>{editingFosterParent ? 'Edit Foster Parent' : 'Add Foster Parent'}</h2>
       <form onSubmit={onSubmit}>
         <p>
           <label>Name<br />
@@ -56,7 +73,9 @@ export default function CreateFosterParentPage() {
             <input name="phone" value={form.phone} onChange={onChange} />
           </label>
         </p>
-        <button type="submit">Add Foster Parent</button>
+        <button type="submit">
+          {editingFosterParent ? 'Update Foster Parent' : 'Add Foster Parent'}
+        </button>
       </form>
     </div>
   );

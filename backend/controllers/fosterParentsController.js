@@ -1,3 +1,13 @@
+// Citation for this module:
+// Date: 03/16/2026
+// Based on: CS 340 Starter Code (Oregon State University) for Express route/controller structure.
+// Some error handling and update logic generated with ChatGPT.
+// Prompt: "How do I write an Express controller for updating a MySQL row, and handle errors if the row does not exist?"
+// Author(s): Xander Deno & Stephen Bridges
+// Source URLs:
+//   https://github.com/osu-cs340-ecampus/nodejs-starter-app
+//   https://chat.openai.com/
+// This file contains original work except where otherwise cited.
 const db = require('../db');
 
 // GET all foster parents
@@ -42,11 +52,11 @@ exports.createFosterParent = async (req, res) => {
 // UPDATE a foster parent
 exports.updateFosterParent = async (req, res) => {
     const fosterParentId = req.params.id;
-    const { firstName, lastName, email, phone } = req.body;
+    const { name, email, phone } = req.body;
     try {
         const [result] = await db.promise().query(
-            'UPDATE Foster_Parents SET firstName=?, lastName=?, email=?, phone=? WHERE fosterParentID=?',
-            [firstName, lastName, email, phone, fosterParentId]
+            'UPDATE Foster_Parents SET name=?, email=?, phone=? WHERE fosterParentID=?',
+            [name, email, phone, fosterParentId]
         );
         if (!result.affectedRows) return res.status(404).json({ error: 'Foster Parent not found' });
         res.json({ message: 'Foster Parent updated' });

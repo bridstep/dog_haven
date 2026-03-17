@@ -1,5 +1,9 @@
+// Citation for use of AI Tools in form logic and useEffect:
+// Date: 03/16/2026
+// Prompt: "How do I prefill a React form for editing, and handle both create and update in the same component?"
+// AI Source URL: https://copilot.microsoft.com/
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { API_URL } from '../../config';
 import './CreateDogPage.css';
 
@@ -15,8 +19,9 @@ export default function CreateDogPage() {
   const [allBreeds, setAllBreeds] = useState([]);
   const [allFosterParents, setAllFosterParents] = useState([]);
   const navigate = useNavigate();
+  const location = useLocation();
+  const editingDog = location.state?.dog;
 
-  // Fetch breeds
   useEffect(() => {
     async function fetchBreeds() {
       try {
@@ -32,7 +37,6 @@ export default function CreateDogPage() {
     fetchBreeds();
   }, []);
 
-  // Fetch foster parents
   useEffect(() => {
     async function fetchFosterParents() {
       try {
@@ -47,6 +51,20 @@ export default function CreateDogPage() {
     }
     fetchFosterParents();
   }, []);
+
+  // Prefill form when editing an existing dog
+  useEffect(() => {
+    if (editingDog) {
+      setForm(prev => ({
+        ...prev,
+        name: editingDog.name || '',
+        fosterParentID: editingDog.fosterParentID || '',
+        breeds: [],
+        adoptionStatus: editingDog.adoptionStatus || 'Available',
+        birthDate: editingDog.birthDate ? editingDog.birthDate.split('T')[0] : ''
+      }));
+    }
+  }, [editingDog]);
 
   function onChange(e) {
     const { name, value, selectedOptions } = e.target;
@@ -65,34 +83,40 @@ export default function CreateDogPage() {
     const payload = {
       name: form.name,
       fosterParentID: form.fosterParentID || null,
-      breeds: form.breeds,
       adoptionStatus: form.adoptionStatus,
       birthDate: form.birthDate || undefined
     };
 
-    try {
-      const res = await fetch(`${API_URL}/dogs`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+    if (!editingDog) {
+      payload.breeds = form.breeds;
+    }
 
-      if (res.status === 201) {
-        alert('Dog added successfully.');
+    try {
+      const res = await fetch(
+        editingDog ? `${API_URL}/dogs/${editingDog.dogID}` : `${API_URL}/dogs`,
+        {
+          method: editingDog ? 'PUT' : 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }
+      );
+
+      if (editingDog ? res.status === 200 : res.status === 201) {
+        alert(editingDog ? 'Dog updated successfully.' : 'Dog added successfully.');
         navigate('/dogs');
       } else {
         const body = await res.json().catch(() => ({}));
-        alert('Add failed: ' + JSON.stringify(body));
+        alert('Operation failed: ' + JSON.stringify(body));
       }
     } catch (err) {
       console.error(err);
-      alert('Add failed.');
+      alert('Operation failed.');
     }
   }
 
   return (
     <div className="create-dog-container">
-      <h2>Add Dog</h2>
+      <h2>{editingDog ? 'Edit Dog' : 'Add Dog'}</h2>
       <form className="dog-form" onSubmit={onSubmit}>
         <div className="form-row">
           <label>
@@ -116,7 +140,7 @@ export default function CreateDogPage() {
         <div className="form-row">
           <label>
             Breed
-            <select name="breeds" value={form.breeds[0] || ''} onChange={onChange} required>
+            <select name="breeds" value={form.breeds[0] || ''} onChange={onChange} required={!editingDog}>
               <option value="">-- Select Breed --</option>
               {allBreeds.map(b => (
                 <option key={b.breedID} value={b.breedID}>

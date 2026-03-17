@@ -49,7 +49,7 @@ export default function FosterParentsPage() {
       <FosterTable fosterParents={fosterParents} onDelete={deleteFosterParentById} />
       <div>
         <button
-          onClick={() => navigate('/fosterParents/create')}
+          onClick={() => navigate('/foster_parents/create')}
           title="Add Foster Parent"
           className="Addbutton"
         >

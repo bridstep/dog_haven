@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaEdit, FaTrash } from 'react-icons/fa';
 
-export default function FosterRow({ fosterParent, onDelete }) {
+export default function FosterRow({ fosterParent, onDelete }) {  // ✅ matches usage below
   const navigate = useNavigate();
 
   function handleEdit() {
@@ -21,8 +21,6 @@ export default function FosterRow({ fosterParent, onDelete }) {
       <td>{fosterParent.name}</td>
       <td>{fosterParent.email}</td>
       <td>{fosterParent.phone}</td>
-      
-
       <td>
         <button onClick={handleEdit}><FaEdit /></button>
         <button onClick={handleDelete}><FaTrash /></button>
