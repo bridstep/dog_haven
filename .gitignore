@@ -1,7 +1,6 @@
 # ============================================================
 # Dog Haven Project - .gitignore
 # ============================================================
-# Place this file in the ROOT of your project (doghaven folder)
 
 # ============================================================
 # ENVIRONMENT VARIABLES (IMPORTANT - DO NOT COMMIT!)
@@ -129,10 +128,8 @@ temp/
 # ============================================================
 # PROJECT-SPECIFIC
 # ============================================================
-# Ignore any local database dumps you might create for testing
 *.sql.backup
 dump.sql
 
-# Ignore any local configuration files
 config.local.js
 
